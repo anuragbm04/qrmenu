@@ -1,0 +1,179 @@
+ <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Fresh Bite - Organic Dining</title><script src="https://cdn.tailwindcss.com"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style> :root { --primary: #22c55e; --bg-color: #f8fafc; --text-dark: #1e293b; --card-bg: #ffffff; } body { font-family: 'Outfit', sans-serif; background-color: var(--bg-color); color: var(--text-dark); overflow-x: hidden; transition: background-color 0.5s ease; } h1, h2, h3, .serif-font { font-family: 'DM Serif Display', serif; } .text-theme { color: var(--primary); } .bg-theme { background-color: var(--primary); } .border-theme { border-color: var(--primary); } .hover-bg-theme:hover { background-color: var(--primary); } .hover-text-theme:hover { color: var(--primary); } #hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; } .menu-card { background-color: var(--card-bg); border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); transition: transform 0.3s ease, box-shadow 0.3s ease; overflow: hidden; height: 100%; display: flex; flex-direction: column; } .menu-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); } .image-wrapper { position: relative; padding-top: 75%; overflow: hidden; } .image-wrapper img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; } .menu-card:hover img { transform: scale(1.1); } .theme-picker { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); background: white; padding: 10px; border-radius: 99px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); z-index: 100; display: flex; flex-direction: column; gap: 10px; } .color-dot { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; transition: transform 0.2s; border: 2px solid white; box-shadow: 0 0 0 2px transparent; } .color-dot:hover { transform: scale(1.2); } .color-dot.active { box-shadow: 0 0 0 2px var(--text-dark); } @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } } .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; } ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: #f1f1f1; } ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; } ::-webkit-scrollbar-thumb:hover { background: var(--primary); } </style></head><body class="antialiased"><div class="theme-picker"><div class="color-dot bg-green-500 active" onclick="setTheme('#22c55e', 0x22c55e, this)" title="Fresh Green"></div><div class="color-dot bg-orange-500" onclick="setTheme('#f97316', 0xf97316, this)" title="Citrus Orange"></div><div class="color-dot bg-red-500" onclick="setTheme('#ef4444', 0xef4444, this)" title="Berry Red"></div></div><nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md shadow-sm"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-20"><div class="flex items-center gap-2 group cursor-pointer"><div class="w-10 h-10 rounded-full bg-theme flex items-center justify-center text-white transition-colors duration-300"><i class="fa-solid fa-leaf text-xl"></i></div><div><h1 class="serif-font text-2xl font-bold tracking-tight text-gray-800">Fresh<span class="text-theme transition-colors duration-300">Bite</span></h1></div></div><div class="hidden md:flex space-x-8"><a href="#home" class="text-gray-600 hover-text-theme font-medium transition-colors">Home</a><a href="#menu" class="text-gray-600 hover-text-theme font-medium transition-colors">Menu</a><a href="#contact" class="text-gray-600 hover-text-theme font-medium transition-colors">Contact</a></div><button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden text-gray-600 text-2xl hover-text-theme transition-colors"><i class="fa-solid fa-bars-staggered"></i></button></div></div><div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 p-4 shadow-lg"><div class="flex flex-col space-y-4"><a href="#home" class="text-lg font-medium text-gray-700">Home</a><a href="#menu" class="text-lg font-medium text-gray-700">Menu</a><a href="#contact" class="text-lg font-medium text-theme"> Contact</a></div></div></nav><section id="home" class="h-screen w-full relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100"><div id="hero-canvas"></div><div class="absolute inset-0 bg-white/30 z-1 pointer-events-none"></div><div class="relative z-10 text-center px-4 max-w-4xl mx-auto"><h3 id="organic-greeting" class="serif-font text-2xl md:text-4xl text-theme mb-4 font-medium italic animate-fade-in-up">Welcome</h3><div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-gray-200 text-sm font-bold text-gray-500 mb-8 shadow-sm animate-fade-in-up" style="animation-delay: 0.2s;"><span class="w-2 h-2 rounded-full bg-theme transition-colors duration-300"></span> 100% Organic Ingredients </div><h1 class="serif-font text-6xl md:text-8xl text-gray-900 mb-6 leading-tight drop-shadow-sm animate-fade-in-up" style="animation-delay: 0.4s;"> Eat Good, <br><span class="text-theme transition-colors duration-300 italic">Feel Good.</span></h1><p class="text-gray-600 text-xl mb-10 max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style="animation-delay: 0.6s;"> Experience the true taste of nature. We bring farm-fresh ingredients directly to your plate, crafted with passion. </p></div></div><div class="absolute bottom-10 right-10 z-10 bg-white/90 backdrop-blur p-4 rounded-2xl shadow-xl flex items-center gap-4 animate-bounce hidden md:flex" style="animation-duration: 3s;"><div class="w-12 h-12 rounded-full bg-theme/10 flex items-center justify-center text-theme text-xl transition-colors duration-300"><i class="fa-solid fa-carrot"></i></div><div><p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Freshness</p><p class="font-bold text-gray-800">Guaranteed</p></div></div></section><section id="menu" class="py-20 bg-white relative z-20"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-16"><h2 class="serif-font text-5xl text-gray-900 mb-6">Our Harvest</h2><div class="flex justify-center flex-wrap gap-4"><button onclick="filterMenu('all')" class="px-6 py-2 rounded-full bg-theme text-white font-medium shadow-md transition-colors duration-300 filter-btn active">All</button><button onclick="filterMenu('salads')" class="px-6 py-2 rounded-full bg-gray-50 text-gray-600 hover:bg-white font-medium border border-gray-200 transition-colors filter-btn">Salads</button><button onclick="filterMenu('bowls')" class="px-6 py-2 rounded-full bg-gray-50 text-gray-600 hover:bg-white font-medium border border-gray-200 transition-colors filter-btn">Bowls</button><button onclick="filterMenu('desserts')" class="px-6 py-2 rounded-full bg-gray-50 text-gray-600 hover:bg-white font-medium border border-gray-200 transition-colors filter-btn">Desserts</button><button onclick="filterMenu('smoothies')" class="px-6 py-2 rounded-full bg-gray-50 text-gray-600 hover:bg-white font-medium border border-gray-200 transition-colors filter-btn">Smoothies</button></div></div><div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8"><div class="menu-card group salads"><div class="image-wrapper"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Salad"><div class="absolute top-2 right-2 bg-white px-2 py-1 rounded-md text-xs font-bold text-gray-800 shadow-sm">₹240</div></div><div class="p-4 flex flex-col flex-grow"><h3 class="font-bold text-gray-800 mb-1 text-sm md:text-lg">Green Goddess</h3><p class="text-gray-500 text-xs md:text-sm mb-3 flex-grow">Kale, avocado, cucumber, lime.</p></div></div><div class="menu-card group bowls"><div class="image-wrapper"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bowl"><div class="absolute top-2 right-2 bg-white px-2 py-1 rounded-md text-xs font-bold text-gray-800 shadow-sm">₹320</div></div><div class="p-4 flex flex-col flex-grow"><h3 class="font-bold text-gray-800 mb-1 text-sm md:text-lg">Buddha Bowl</h3><p class="text-gray-500 text-xs md:text-sm mb-3 flex-grow">Quinoa, roasted chickpeas, hummus.</p></div></div><div class="menu-card group smoothies"><div class="image-wrapper"><img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Smoothie"><div class="absolute top-2 right-2 bg-white px-2 py-1 rounded-md text-xs font-bold text-gray-800 shadow-sm">₹180</div></div><div class="p-4 flex flex-col flex-grow"><h3 class="font-bold text-gray-800 mb-1 text-sm md:text-lg">Berry Blast</h3><p class="text-gray-500 text-xs md:text-sm mb-3 flex-grow">Mixed berries, yogurt, honey.</p></div></div><div class="menu-card group salads"><div class="image-wrapper"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Salad"><div class="absolute top-2 right-2 bg-white px-2 py-1 rounded-md text-xs font-bold text-gray-800 shadow-sm">₹260</div></div><div class="p-4 flex flex-col flex-grow"><h3 class="font-bold text-gray-800 mb-1 text-sm md:text-lg">Caesar Crunch</h3><p class="text-gray-500 text-xs md:text-sm mb-3 flex-grow">Romaine, croutons, parmesan.</p></div></div><div class="menu-card group bowls"><div class="image-wrapper"><img src=" https://images.unsplash.com/photo-1613769049987-b31b641f25b1?q=80&w=1734&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Toast"><div class="absolute top-2 right-2 bg-white px-2 py-1 rounded-md text-xs font-bold text-gray-800 shadow-sm">₹220</div></div><div class="p-4 flex flex-col flex-grow"><h3 class="font-bold text-gray-800 mb-1 text-sm md:text-lg">Avocado Toast</h3><p class="text-gray-500 text-xs md:text-sm mb-3 flex-grow">Sourdough, smashed avocado, seeds.</p></div></div><div class="menu-card group desserts"><div class="image-wrapper"><img src="https://images.unsplash.com/photo-1650092194571-d3c1534562be?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Toast"><div class="absolute top-2 right-2 bg-white px-2 py-1 rounded-md text-xs font-bold text-gray-800 shadow-sm">₹190</div></div><div class="p-4 flex flex-col flex-grow"><h3 class="font-bold text-gray-800 mb-1 text-sm md:text-lg">Chia Pudding</h3><p class="text-gray-500 text-xs md:text-sm mb-3 flex-grow">Coconut milk, mango puree.</p></div></div><div class="menu-card group desserts"><div class="image-wrapper"><img src="https://images.unsplash.com/photo-1588911550337-af627bab5d4f?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Fruit Parfait"><div class="absolute top-2 right-2 bg-white px-2 py-1 rounded-md text-xs font-bold text-gray-800 shadow-sm">₹180</div></div><div class="p-4 flex flex-col flex-grow"><h3 class="font-bold text-gray-800 mb-1 text-sm md:text-lg">Fruit Parfait</h3><p class="text-gray-500 text-xs md:text-sm mb-3 flex-grow">Greek yogurt, granola, honey.</p></div></div><div class="menu-card group smoothies"><div class="image-wrapper"><img src="https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Green Smoothie"><div class="absolute top-2 right-2 bg-white px-2 py-1 rounded-md text-xs font-bold text-gray-800 shadow-sm">₹170</div></div><div class="p-4 flex flex-col flex-grow"><h3 class="font-bold text-gray-800 mb-1 text-sm md:text-lg">Detox Green</h3><p class="text-gray-500 text-xs md:text-sm mb-3 flex-grow">Spinach, apple, ginger, lemon.</p></div></div><div class="menu-card group desserts"><div class="image-wrapper"><img src="https://images.unsplash.com/photo-1602095459485-3dc39c9b79f2?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Carrot Cake"><div class="absolute top-2 right-2 bg-white px-2 py-1 rounded-md text-xs font-bold text-gray-800 shadow-sm">₹150</div></div><div class="p-4 flex flex-col flex-grow"><h3 class="font-bold text-gray-800 mb-1 text-sm md:text-lg">Carrot Cake</h3><p class="text-gray-500 text-xs md:text-sm mb-3 flex-grow">Vegan cream cheese frosting.</p></div></div><div class="menu-card group smoothies"><div class="image-wrapper"><img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Juice"><div class="absolute top-2 right-2 bg-white px-2 py-1 rounded-md text-xs font-bold text-gray-800 shadow-sm">₹140</div></div><div class="p-4 flex flex-col flex-grow"><h3 class="font-bold text-gray-800 mb-1 text-sm md:text-lg">Orange Zest</h3><p class="text-gray-500 text-xs md:text-sm mb-3 flex-grow">Freshly squeezed orange juice.</p></div></div></div></div></section><section id="location" class="py-12 bg-gray-50 border-t border-gray-100"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-10"><h2 class="serif-font text-4xl text-gray-900">Find Us</h2><p class="text-gray-500 mt-2">Visit us for a fresh experience.</p></div><div class="h-96 w-full rounded-2xl overflow-hidden shadow-lg grayscale hover:grayscale-0 transition-all duration-500 border border-gray-200"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57547.45663737671!2d83.16016391060936!3d26.07005166415715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3991bdc3d79075d9%3A0x7d6560965e69e2c4!2sAzamgarh%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1701338876401!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section><footer class="bg-white border-t border-gray-100 py-12" id="contact"><div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-theme flex items-center justify-center text-white transition-colors duration-300"><i class="fa-solid fa-leaf"></i></div><span class="font-bold text-gray-800">FreshBite</span></div><div class="flex gap-8 text-sm text-gray-500"><div class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-theme transition-colors duration-300"></i> Azamgarh, UP </div><div class="flex items-center gap-2"><i class="fa-solid fa-phone text-theme transition-colors duration-300"></i> +91 98765210 </div></div><p class="text-xs text-gray-400">© 2025 FreshBite. All rights reserved.</p></div></footer>
+
+    <script>
+        // Global Three.js variable reference
+        let particleSystem;
+        let shapes = [];
+
+        // --- ADDED GREETING LOGIC HERE ---
+        function updateOrganicGreeting() {
+            const hour = new Date().getHours();
+            const greetingEl = document.getElementById('organic-greeting');
+            let greeting = "Welcome";
+
+            if (hour >= 5 && hour < 12) greeting = "Good Morning";
+            else if (hour >= 12 && hour < 17) greeting = "Good Afternoon";
+            else if (hour >= 17 && hour < 23) greeting = "Good Evening";
+            
+            if(greetingEl) greetingEl.innerText = greeting;
+        }
+        updateOrganicGreeting();
+
+        // Theme Switcher Logic
+        function setTheme(color, hexColor, element) {
+            // 1. Update CSS Variables
+            document.documentElement.style.setProperty('--primary', color);
+            
+            // 2. Update Active Dot UI
+            document.querySelectorAll('.color-dot').forEach(dot => dot.classList.remove('active'));
+            element.classList.add('active');
+
+            // 3. Update Three.js Object Color
+            if(shapes.length > 0) {
+                shapes.forEach(mesh => {
+                    mesh.material.color.setHex(hexColor);
+                });
+            }
+        }
+
+        // Menu Filtering
+        function filterMenu(category) {
+            // Button Styles
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-theme', 'text-white', 'shadow-md');
+                btn.classList.add('bg-gray-50', 'text-gray-600', 'border-gray-200', 'hover:bg-white');
+                
+                if (btn.innerText.toLowerCase() === category || (category === 'all' && btn.innerText === 'All')) {
+                    btn.classList.remove('bg-gray-50', 'text-gray-600', 'border-gray-200', 'hover:bg-white');
+                    btn.classList.add('bg-theme', 'text-white', 'shadow-md');
+                }
+            });
+
+            // Card Filtering
+            const cards = document.querySelectorAll('.menu-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // --- Three.js: Floating Harvest (Full Screen) ---
+        function initThree() {
+            const container = document.getElementById('hero-canvas');
+            if(!container) return;
+
+            const scene = new THREE.Scene();
+            // Allow CSS gradient to show through
+            scene.background = null; 
+
+            const camera = new THREE.PerspectiveCamera(50, container.offsetWidth / container.offsetHeight, 0.1, 1000);
+            camera.position.z = 20;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.offsetWidth, container.offsetHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.5);
+            dirLight.position.set(10, 10, 10);
+            scene.add(dirLight);
+
+            // Create Floating Shapes (Abstract Fruits/Leaves)
+            const geometryIco = new THREE.IcosahedronGeometry(1, 0); // Low poly fruit
+            const geometryTetra = new THREE.TetrahedronGeometry(0.8); // Abstract leaf
+            
+            const material = new THREE.MeshStandardMaterial({ 
+                color: 0x22c55e,
+                flatShading: true,
+                roughness: 0.5,
+                metalness: 0.1
+            });
+
+            // Create 30 random shapes
+            for(let i=0; i<30; i++) {
+                const isFruit = Math.random() > 0.5;
+                const mesh = new THREE.Mesh(isFruit ? geometryIco : geometryTetra, material.clone());
+                
+                // Random position spread across the screen
+                mesh.position.set(
+                    (Math.random() - 0.5) * 30, // x
+                    (Math.random() - 0.5) * 20, // y
+                    (Math.random() - 0.5) * 10  // z
+                );
+                
+                // Random rotation
+                mesh.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, 0);
+                
+                // Random scale
+                const scale = 0.5 + Math.random() * 0.5;
+                mesh.scale.set(scale, scale, scale);
+                
+                // Store initial data for animation
+                mesh.userData = {
+                    speedX: (Math.random() - 0.5) * 0.02,
+                    speedY: (Math.random() - 0.5) * 0.02,
+                    rotSpeed: (Math.random() - 0.5) * 0.02
+                };
+
+                scene.add(mesh);
+                shapes.push(mesh);
+            }
+
+            // Mouse Interaction
+            let mouseX = 0;
+            let mouseY = 0;
+            
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            // Animation
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                // Move shapes
+                shapes.forEach(mesh => {
+                    mesh.position.x += mesh.userData.speedX;
+                    mesh.position.y += mesh.userData.speedY;
+                    
+                    mesh.rotation.x += mesh.userData.rotSpeed;
+                    mesh.rotation.y += mesh.userData.rotSpeed;
+                    
+                    // Boundary check (Loop around)
+                    if(mesh.position.x > 20) mesh.position.x = -20;
+                    if(mesh.position.x < -20) mesh.position.x = 20;
+                    if(mesh.position.y > 15) mesh.position.y = -15;
+                    if(mesh.position.y < -15) mesh.position.y = 15;
+                });
+
+                // Subtle Camera Sway
+                camera.position.x += (mouseX * 2 - camera.position.x) * 0.05;
+                camera.position.y += (mouseY * 2 - camera.position.y) * 0.05;
+                camera.lookAt(0,0,0);
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            // Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = container.offsetWidth / container.offsetHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.offsetWidth, container.offsetHeight);
+            });
+        }
+
+        window.onload = initThree;
+    </script>
+</body>
+</html>
